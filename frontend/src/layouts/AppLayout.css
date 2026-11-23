@@ -1,3 +1,4 @@
+
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -8,6 +9,22 @@
 .app-main-content {
   flex: 1;
   min-width: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-page-content {
+  flex: 1;
+  padding: 25px;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-page-content {
+    padding: 15px;
+  }
 }

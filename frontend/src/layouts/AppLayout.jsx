@@ -1,17 +1,22 @@
+
 import React from "react";
 import { Outlet } from "react-router-dom";
-// import Sidebar from "../components/Sidebar";
 import DashboardSidebar from "../components/DashboardSidebar";
+import DashboardTopbar from "../components/DashboardTopbar";
 import "./AppLayout.css";
 
 export default function AppLayout() {
   return (
     <div className="app-layout">
-      <Sidebar />
+      <DashboardSidebar />
 
-      <main className="app-main-content">
-        <Outlet />
-      </main>
+      <div className="app-main-content">
+        <DashboardTopbar />
+
+        <main className="app-page-content">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }
