@@ -27,7 +27,7 @@ router
   )
   .post(
     authMiddleware,
-    allowRoles("admin", "doctor", "staff"),
+    allowRoles("admin", "doctor" ),
     createPatient
   );
 
@@ -45,7 +45,7 @@ router
   )
   .put(
     authMiddleware,
-    allowRoles("admin", "doctor", "staff"),
+    allowRoles("admin", "doctor" ),
     updatePatient
   )
   .delete(

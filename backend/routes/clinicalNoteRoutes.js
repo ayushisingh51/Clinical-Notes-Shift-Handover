@@ -5,7 +5,7 @@ const {
   getClinicalNoteById,
   createClinicalNote,
   updateClinicalNote,
-  deleteClinicalNote
+  deleteClinicalNote,
 } = require("../controllers/clinicalNoteController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -14,45 +14,85 @@ const allowRoles = require("../middleware/roleMiddleware");
 const router = express.Router();
 
 
-// ===============================
-// CLINICAL NOTES
-// ===============================
+// =========================================
+// GET ALL CLINICAL NOTES
+// All authenticated users can view
+// =========================================
 
-router
-  .route("/")
-  .get(
-    authMiddleware,
-    allowRoles("admin", "doctor", "staff", "viewer"),
-    getClinicalNotes
-  )
-  .post(
-    authMiddleware,
-    allowRoles("admin", "doctor", "staff"),
-    createClinicalNote
-  );
+router.get(
+  "/",
+  authMiddleware,
+  allowRoles(
+    "admin",
+    "doctor",
+    "staff",
+    "viewer"
+  ),
+  getClinicalNotes
+);
 
 
-// ===============================
-// SINGLE CLINICAL NOTE
-// ===============================
+// =========================================
+// GET ONE CLINICAL NOTE
+// All authenticated users can view
+// =========================================
 
-router
-  .route("/:id")
-  .get(
-    authMiddleware,
-    allowRoles("admin", "doctor", "staff", "viewer"),
-    getClinicalNoteById
-  )
-  .put(
-    authMiddleware,
-    allowRoles("admin", "doctor", "staff"),
-    updateClinicalNote
-  )
-  .delete(
-    authMiddleware,
-    allowRoles("admin"),
-    deleteClinicalNote
-  );
+router.get(
+  "/:id",
+  authMiddleware,
+  allowRoles(
+    "admin",
+    "doctor",
+    "staff",
+    "viewer"
+  ),
+  getClinicalNoteById
+);
+
+
+// =========================================
+// CREATE CLINICAL NOTE
+// Admin + Doctor only
+// =========================================
+
+router.post(
+  "/",
+  authMiddleware,
+  allowRoles(
+    "admin",
+    "doctor"
+  ),
+  createClinicalNote
+);
+
+
+// =========================================
+// UPDATE CLINICAL NOTE
+// Admin + Doctor only
+// =========================================
+
+router.put(
+  "/:id",
+  authMiddleware,
+  allowRoles(
+    "admin",
+    "doctor"
+  ),
+  updateClinicalNote
+);
+
+
+// =========================================
+// DELETE CLINICAL NOTE
+// Admin only
+// =========================================
+
+router.delete(
+  "/:id",
+  authMiddleware,
+  allowRoles("admin"),
+  deleteClinicalNote
+);
 
 
 module.exports = router;

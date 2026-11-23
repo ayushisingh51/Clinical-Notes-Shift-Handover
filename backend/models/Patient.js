@@ -50,6 +50,10 @@ const patientSchema = new mongoose.Schema(
       enum: ["Stable", "Attention", "Critical", "Discharged"],
       default: "Stable",
     },
+    lastUpdatedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
   },
   { timestamps: true }
 );

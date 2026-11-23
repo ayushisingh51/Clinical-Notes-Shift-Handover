@@ -1,468 +1,841 @@
+
 /* =========================================
    USER MANAGEMENT PAGE
 ========================================= */
 
 .user-management-page {
   min-height: 100vh;
-  background: #f5f7fb;
-  padding: 40px;
+  background: #f4f7fc;
+  padding: 32px;
+  box-sizing: border-box;
+  color: #243047;
+  font-family: inherit;
 }
 
 .user-management-container {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
 }
-
 
 /* =========================================
    HEADER
 ========================================= */
 
-.user-management-header {
-  margin-bottom: 30px;
+.um-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
 }
 
-.user-management-header h1 {
-  margin: 0 0 8px;
-  font-size: 32px;
-  font-weight: 700;
-  color: #1f2937;
+.um-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 12px;
 }
 
-.user-management-header p {
+.um-breadcrumb a {
+  color: #3976ee;
+  text-decoration: none;
+}
+
+.um-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.um-page-header h1 {
+  margin: 0 0 7px;
+  font-size: 27px;
+  font-weight: 750;
+  color: #202d43;
+}
+
+.um-page-header > div:first-child > p {
   margin: 0;
-  color: #6b7280;
-  font-size: 15px;
+  color: #899bb7;
+  font-size: 14px;
 }
 
+.um-admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 10px 16px;
+  border: 1px solid #e9eef7;
+  border-radius: 12px;
+}
+
+.um-admin-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e7efff;
+  color: #2864e8;
+  font-weight: 750;
+}
+
+.um-admin-profile strong,
+.um-admin-profile span {
+  display: block;
+}
+
+.um-admin-profile strong {
+  font-size: 13px;
+  color: #344258;
+}
+
+.um-admin-profile span {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #91a1b9;
+}
 
 /* =========================================
-   SECTION
+   STATISTICS
 ========================================= */
 
-.user-management-section {
-  background: #ffffff;
+.um-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.um-stat-card {
+  min-height: 112px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e9eef6;
   border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(30, 55, 90, 0.025);
+  box-sizing: border-box;
+}
+
+.um-stat-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.um-stat-icon.blue {
+  color: #3478f6;
+  background: #edf4ff;
+}
+
+.um-stat-icon.green {
+  color: #0eaa75;
+  background: #e9fbf4;
+}
+
+.um-stat-icon.red {
+  color: #ef515b;
+  background: #fff0f1;
+}
+
+.um-stat-icon.purple {
+  color: #9360ee;
+  background: #f4efff;
+}
+
+.um-stat-card span {
+  display: block;
+  color: #7586a1;
+  font-size: 12px;
+}
+
+.um-stat-card h2 {
+  margin: 5px 0 3px;
+  color: #202d43;
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.um-stat-card small {
+  color: #a0aec2;
+  font-size: 11px;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.um-alert {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.um-alert > span {
+  font-weight: 800;
+}
+
+.um-alert button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.um-alert.error {
+  color: #b42332;
+  background: #fff0f1;
+  border: 1px solid #ffd8dc;
+}
+
+.um-alert.success {
+  color: #087a53;
+  background: #eafaf3;
+  border: 1px solid #c8f0df;
+}
+
+/* =========================================
+   COMMON PANEL
+========================================= */
+
+.um-panel {
+  background: #fff;
+  border: 1px solid #e9eef6;
+  border-radius: 15px;
   padding: 25px;
-  margin-bottom: 25px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(30, 55, 90, 0.025);
 }
 
-.user-management-section h2 {
-  margin: 0 0 20px;
-  color: #1f2937;
-  font-size: 21px;
+.um-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
 }
 
+.um-heading-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf4ff;
+  color: #2868ed;
+  font-size: 25px;
+}
+
+.um-panel-heading h2,
+.um-users-heading h2 {
+  margin: 0;
+  color: #27354b;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.um-panel-heading p,
+.um-users-heading p {
+  margin: 5px 0 0;
+  color: #91a0b7;
+  font-size: 12px;
+}
 
 /* =========================================
    CREATE USER FORM
 ========================================= */
 
-.user-management-form {
+.um-form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.user-management-form input,
-.user-management-form select {
+.um-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.um-form-field label {
+  color: #44536b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.um-form-field input,
+.um-form-field select {
   width: 100%;
-  box-sizing: border-box;
-  padding: 13px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #1f2937;
-  font-size: 14px;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dfe6f0;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #344258;
+  font-size: 13px;
   outline: none;
-  transition: border-color 0.2s ease,
-              box-shadow 0.2s ease;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.user-management-form input:focus,
-.user-management-form select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+.um-form-field input::placeholder {
+  color: #a7b2c3;
 }
 
-.user-management-form input::placeholder {
-  color: #9ca3af;
+.um-form-field input:focus,
+.um-form-field select:focus {
+  border-color: #3978f5;
+  box-shadow: 0 0 0 3px rgba(57, 120, 245, 0.1);
+  background: #fff;
 }
 
-
-/* =========================================
-   CREATE BUTTON
-========================================= */
-
-.create-user-button {
-  grid-column: 1 / -1;
-
-  padding: 13px 20px;
-  border: none;
-  border-radius: 8px;
-
-  background: #2563eb;
-  color: #ffffff;
-
-  font-size: 14px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition: background 0.2s ease,
-              transform 0.2s ease;
-}
-
-.create-user-button:hover {
-  background: #1d4ed8;
-  transform: translateY(-1px);
-}
-
-.create-user-button:active {
-  transform: translateY(0);
-}
-
-
-/* =========================================
-   USERS LIST HEADER
-========================================= */
-
-.users-list-header {
+.um-form-footer {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-
-  margin-bottom: 20px;
-}
-
-.users-list-header h2 {
-  margin: 0;
-}
-
-.users-list-header span {
-  background: #eef2ff;
-  color: #4338ca;
-
-  padding: 6px 12px;
-  border-radius: 20px;
-
-  font-size: 13px;
-  font-weight: 600;
-}
-
-
-/* =========================================
-   USERS LIST
-========================================= */
-
-.users-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-
-/* =========================================
-   USER CARD
-========================================= */
-
-.user-card {
-  display: flex;
   align-items: center;
-
   gap: 15px;
-
-  padding: 17px;
-
-  border: 1px solid #e5e7eb;
-  border-radius: 11px;
-
-  background: #ffffff;
-
-  transition: box-shadow 0.2s ease,
-              transform 0.2s ease;
+  margin-top: 23px;
+  padding-top: 19px;
+  border-top: 1px solid #edf0f5;
 }
 
-.user-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+.um-form-footer p {
+  margin: 0;
+  color: #91a0b7;
+  font-size: 11px;
+}
+
+.um-create-button {
+  border: 0;
+  border-radius: 9px;
+  background: #2868ed;
+  color: #fff;
+  padding: 12px 21px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.um-create-button:hover {
+  background: #1854d0;
   transform: translateY(-1px);
 }
 
-
-/* =========================================
-   USER AVATAR
-========================================= */
-
-.user-avatar {
-  width: 48px;
-  height: 48px;
-
-  min-width: 48px;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #e0e7ff;
-  color: #3730a3;
-
-  font-size: 15px;
-  font-weight: 700;
+.um-create-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
-
 /* =========================================
-   USER INFORMATION
+   USERS SECTION
 ========================================= */
 
-.user-info {
+.um-users-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.um-refresh-button {
+  border: 1px solid #dce6f5;
+  background: #f8faff;
+  color: #3472e9;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.um-refresh-button:hover {
+  background: #edf4ff;
+}
+
+.um-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.um-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 165px 165px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.um-search-box {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #e0e7f1;
+  border-radius: 9px;
+  background: #fbfcfe;
+  box-sizing: border-box;
+}
+
+.um-search-box > span {
+  color: #91a1b9;
+  font-size: 22px;
+}
+
+.um-search-box input {
   flex: 1;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 5px;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #344258;
+  font-size: 12px;
 }
 
-.user-info strong {
-  color: #1f2937;
-  font-size: 15px;
+.um-search-box input::placeholder {
+  color: #a2aec0;
 }
 
-.user-info > span {
-  color: #6b7280;
-  font-size: 13px;
+.um-toolbar select {
+  height: 43px;
+  padding: 0 11px;
+  border: 1px solid #e0e7f1;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #53627a;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
 }
 
-
-/* =========================================
-   USER META
-========================================= */
-
-.user-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  margin-top: 3px;
+.um-toolbar select:focus {
+  border-color: #3978f5;
 }
 
-
-/* =========================================
-   ROLE BADGES
-========================================= */
-
-.role-badge {
-  display: inline-flex;
-  align-items: center;
-
-  padding: 4px 9px;
-
-  border-radius: 15px;
-
+.um-results-count {
+  margin-bottom: 12px;
+  color: #91a0b7;
   font-size: 11px;
-  font-weight: 700;
+}
 
+.um-results-count strong {
+  color: #52627b;
+}
+
+/* =========================================
+   USERS TABLE
+========================================= */
+
+.um-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+}
+
+.um-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.um-users-table thead {
+  background: #f7f9fd;
+}
+
+.um-users-table th {
+  padding: 15px 17px;
+  color: #8291a9;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.um-users-table td {
+  padding: 15px 17px;
+  border-top: 1px solid #edf0f5;
+  color: #53627a;
+  font-size: 12px;
+}
+
+.um-users-table tbody tr {
+  transition: background 0.15s;
+}
+
+.um-users-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.um-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 210px;
+}
+
+.um-user-avatar {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #eaf1ff;
+  color: #3474ed;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.um-user-details strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #344258;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.um-user-details > span {
+  display: block;
+  margin-top: 5px;
+  color: #91a0b7;
+  font-size: 11px;
+}
+
+.um-you-tag {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #eaf1ff;
+  color: #3474ed;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.um-role-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
   text-transform: capitalize;
 }
 
-.role-admin {
-  background: #fee2e2;
-  color: #991b1b;
+.um-role-badge.admin {
+  color: #8653d9;
+  background: #f2ebff;
 }
 
-.role-doctor {
-  background: #dbeafe;
-  color: #1e40af;
+.um-role-badge.doctor {
+  color: #2870d9;
+  background: #eaf2ff;
 }
 
-.role-staff {
-  background: #dcfce7;
-  color: #166534;
+.um-role-badge.staff {
+  color: #b66b20;
+  background: #fff4e7;
 }
 
-.role-viewer {
-  background: #f3f4f6;
-  color: #374151;
+.um-role-badge.viewer {
+  color: #168a68;
+  background: #e8f8f1;
 }
 
+.um-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.um-status-badge > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.um-status-badge.active {
+  color: #11966a;
+  background: #eaf9f2;
+}
+
+.um-status-badge.inactive {
+  color: #d34b55;
+  background: #fff0f1;
+}
+
+.um-account-date {
+  color: #8190a8 !important;
+  font-size: 11px !important;
+}
+
+.um-status-action {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.um-status-action.deactivate {
+  color: #d34b55;
+  background: #fff0f1;
+}
+
+.um-status-action.deactivate:hover {
+  background: #ffe0e3;
+}
+
+.um-status-action.activate {
+  color: #118a63;
+  background: #e8f8f0;
+}
+
+.um-status-action.activate:hover {
+  background: #d5f2e4;
+}
+
+.um-status-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.um-current-account {
+  color: #8796ad;
+  font-size: 10px;
+  font-weight: 650;
+}
 
 /* =========================================
-   STATUS
+   LOADING AND EMPTY STATES
 ========================================= */
 
-.status-active,
-.status-inactive {
+.um-empty-state {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.um-empty-state > span {
+  color: #8ba9e8;
+  font-size: 35px;
+}
+
+.um-empty-state h3 {
+  margin: 12px 0 5px;
+  color: #344258;
+  font-size: 15px;
+}
+
+.um-empty-state p {
+  margin: 0;
+  color: #91a0b7;
+  font-size: 12px;
+}
+
+.um-empty-state button {
+  margin-top: 14px;
+  border: 0;
+  background: #edf4ff;
+  color: #2868ed;
+  padding: 9px 14px;
+  border-radius: 7px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 650;
+  cursor: pointer;
+}
 
-  padding: 4px 9px;
+.um-loader {
+  width: 27px;
+  height: 27px;
+  border: 3px solid #e5edfb;
+  border-top-color: #3474ed;
+  border-radius: 50%;
+  animation: um-spin 0.8s linear infinite;
+}
 
+@keyframes um-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ACCESS DENIED
+========================================= */
+
+.um-access-denied {
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 35px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e9eef6;
   border-radius: 15px;
 }
 
-.status-active {
-  background: #dcfce7;
-  color: #166534;
+.um-access-denied > span {
+  font-size: 38px;
 }
 
-.status-inactive {
-  background: #fee2e2;
-  color: #991b1b;
+.um-access-denied h2 {
+  color: #27354b;
+  font-size: 21px;
 }
 
+.um-access-denied p {
+  color: #899bb7;
+  font-size: 13px;
+}
+
+.um-access-denied a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #2868ed;
+  font-size: 13px;
+  text-decoration: none;
+}
 
 /* =========================================
-   USER ACTIONS
+   FOOTER
 ========================================= */
 
-.user-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-.user-actions button {
-  border: none;
-
-  padding: 9px 14px;
-
-  border-radius: 7px;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition: background 0.2s ease,
-              transform 0.2s ease;
-}
-
-
-/* =========================================
-   DEACTIVATE BUTTON
-========================================= */
-
-.deactivate-button {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.deactivate-button:hover {
-  background: #fecaca;
-}
-
-
-/* =========================================
-   ACTIVATE BUTTON
-========================================= */
-
-.activate-button {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.activate-button:hover {
-  background: #bbf7d0;
-}
-
-
-/* =========================================
-   CURRENT USER
-========================================= */
-
-.current-user-label {
-  padding: 8px 12px;
-
-  background: #eff6ff;
-  color: #1d4ed8;
-
-  border-radius: 7px;
-
-  font-size: 12px;
-  font-weight: 600;
-}
-
-
-/* =========================================
-   LOADING / EMPTY / ACCESS DENIED
-========================================= */
-
-.user-management-message {
+.um-footer {
+  padding: 4px 0 12px;
   text-align: center;
-
-  padding: 45px 20px;
-
-  color: #6b7280;
-  font-size: 14px;
+  color: #9aa9bf;
+  font-size: 11px;
 }
-
-.user-management-message h2 {
-  margin-bottom: 8px;
-  color: #1f2937;
-}
-
 
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
+  .um-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
   .user-management-page {
-    padding: 25px 18px;
+    padding: 20px 14px;
   }
 
-  .user-management-header h1 {
-    font-size: 27px;
-  }
-
-  .user-management-form {
-    grid-template-columns: 1fr;
-  }
-
-  .create-user-button {
-    grid-column: auto;
-  }
-
-  .user-card {
+  .um-page-header {
     align-items: flex-start;
   }
 
-  .user-actions {
-    margin-left: auto;
-  }
-}
-
-
-@media (max-width: 550px) {
-  .user-management-page {
-    padding: 20px 12px;
+  .um-admin-profile {
+    display: none;
   }
 
-  .user-management-section {
+  .um-page-header h1 {
+    font-size: 23px;
+  }
+
+  .um-panel {
     padding: 18px;
   }
 
-  .user-card {
-    flex-wrap: wrap;
+  .um-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 
-  .user-info {
-    min-width: calc(100% - 65px);
+  .um-toolbar {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .user-actions {
+  .um-search-box {
+    grid-column: 1 / -1;
+  }
+
+  .um-form-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .um-create-button {
     width: 100%;
-    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .um-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
-  .user-actions button,
-  .current-user-label {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
+  .um-stat-card {
+    min-height: 95px;
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .um-stat-icon {
+    width: 37px;
+    height: 37px;
+    font-size: 18px;
+  }
+
+  .um-stat-card h2 {
+    font-size: 21px;
+  }
+
+  .um-stat-card span {
+    font-size: 10px;
+  }
+
+  .um-stat-card small {
+    font-size: 9px;
+  }
+
+  .um-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .um-search-box {
+    grid-column: auto;
+  }
+
+  .um-users-heading {
+    align-items: flex-start;
+  }
+
+  .um-panel-heading h2,
+  .um-users-heading h2 {
+    font-size: 16px;
   }
 }

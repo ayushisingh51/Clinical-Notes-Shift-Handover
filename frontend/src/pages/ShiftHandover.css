@@ -1,213 +1,703 @@
-.handover-page {
+/* =========================================
+   SHIFT HANDOVER PAGE
+========================================= */
+
+.shift-handover-page {
   min-height: 100vh;
   background: #f5f7fb;
-  padding: 40px;
-  color: #172033;
+  padding: 30px;
 }
 
-.handover-container {
-  max-width: 1100px;
+.shift-handover-container {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Header */
 
-.handover-header {
-  margin-bottom: 30px;
+/* =========================================
+   HEADER
+========================================= */
+
+.shift-handover-header {
+  margin-bottom: 25px;
 }
 
-.handover-header h1 {
+.shift-handover-header h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
-  color: #172033;
+  color: #1f2937;
 }
 
-.handover-header p {
-  margin: 7px 0 0;
-  color: #8a94a6;
+.shift-handover-header p {
+  margin-top: 7px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+
+/* =========================================
+   ADD / EDIT FORM
+========================================= */
+
+.shift-handover-form {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.shift-handover-form h2 {
+  margin: 0 0 22px;
+  font-size: 21px;
+  color: #1f2937;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.handover-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.handover-form-group label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.handover-form-group input,
+.handover-form-group select,
+.handover-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 13px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition: 0.2s ease;
+}
+
+.handover-form-group select {
+  height: 44px;
+}
+
+.handover-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.handover-form-group input:focus,
+.handover-form-group select:focus,
+.handover-form-group textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.handover-form-group input::placeholder,
+.handover-form-group textarea::placeholder {
+  color: #9ca3af;
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.handover-error {
+  margin-bottom: 18px;
+
+  padding: 11px 14px;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+
+  background: #fef2f2;
+  color: #b91c1c;
+
   font-size: 14px;
 }
 
-/* Form */
 
-.handover-form {
-  background: #ffffff;
-  border: 1px solid #e5e9f0;
-  border-radius: 14px;
+/* =========================================
+   TASK INPUT
+========================================= */
 
-  padding: 20px;
-  margin-bottom: 25px;
-
+.task-input-row {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.handover-form input,
-.handover-form textarea {
-  width: 100%;
-
-  padding: 12px 13px;
-
-  border: 1px solid #dce1e9;
-  border-radius: 8px;
-
-  font-family: inherit;
-  font-size: 13px;
-
-  color: #172033;
-
-  outline: none;
-  background: #ffffff;
+.task-input-row input {
+  flex: 1;
 }
 
-.handover-form textarea {
-  min-height: 110px;
-  resize: vertical;
-}
+.add-task-button {
+  flex-shrink: 0;
 
-.handover-form input::placeholder,
-.handover-form textarea::placeholder {
-  color: #a1a9b8;
-}
-
-.handover-form input:focus,
-.handover-form textarea:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-}
-
-/* Button */
-
-.add-handover-button {
-  align-self: flex-start;
+  padding: 10px 16px;
 
   border: none;
   border-radius: 8px;
 
-  background: #2563eb;
+  background: #6366f1;
   color: #ffffff;
-
-  padding: 11px 18px;
 
   font-size: 13px;
   font-weight: 600;
 
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.add-handover-button:hover {
-  background: #1d4ed8;
+.add-task-button:hover {
+  background: #4f46e5;
 }
 
-/* Loading / Empty */
 
-.handover-loading,
-.handover-message {
-  background: #ffffff;
-  border: 1px solid #e5e9f0;
-  border-radius: 14px;
+/* =========================================
+   PENDING TASK LIST
+========================================= */
 
-  min-height: 120px;
+.pending-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 
+  margin-top: 12px;
+}
+
+.pending-task-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
 
-  color: #8a94a6;
-  font-size: 15px;
+  gap: 10px;
+
+  padding: 9px 12px;
+
+  background: #f9fafb;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+
+  color: #374151;
+
+  font-size: 13px;
 }
 
-/* List */
+.pending-task-item span {
+  flex: 1;
+  word-break: break-word;
+}
+
+.pending-task-item button {
+  width: 25px;
+  height: 25px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #fee2e2;
+  color: #dc2626;
+
+  font-size: 17px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.pending-task-item button:hover {
+  background: #fecaca;
+}
+
+
+/* =========================================
+   FORM BUTTONS
+========================================= */
+
+.handover-form-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.handover-submit-button {
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #4f46e5;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.handover-submit-button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.handover-cancel-button {
+  padding: 10px 20px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #374151;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.handover-cancel-button:hover {
+  background: #f3f4f6;
+}
+
+
+/* =========================================
+   HANDOVER LIST
+========================================= */
 
 .handover-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Card */
+
+/* =========================================
+   HANDOVER CARD
+========================================= */
 
 .handover-card {
   background: #ffffff;
-  border: 1px solid #e5e9f0;
+
+  border: 1px solid #e5e7eb;
   border-radius: 14px;
 
-  padding: 18px;
+  padding: 22px;
 
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
 
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: 0.2s ease;
 }
 
 .handover-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(23, 32, 51, 0.07);
+
+  box-shadow:
+    0 7px 22px rgba(0, 0, 0, 0.08);
 }
 
-/* Icon */
 
-.handover-card-icon {
-  width: 44px;
-  height: 44px;
+/* =========================================
+   CARD HEADER
+========================================= */
 
-  border-radius: 11px;
-
-  background: #fff5e8;
-  color: #e99116;
-
+.handover-card-header {
   display: flex;
-  align-items: center;
-  justify-content: center;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+
+  margin-bottom: 12px;
+}
+
+.handover-card-header h3 {
+  margin: 0 0 6px;
 
   font-size: 18px;
+  color: #111827;
+}
+
+
+/* =========================================
+   PATIENT
+========================================= */
+
+.handover-patient {
+  margin: 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+.handover-patient strong {
+  color: #374151;
+}
+
+
+/* =========================================
+   PRIORITY BADGES
+========================================= */
+
+.handover-priority {
+  display: inline-block;
+
+  padding: 5px 11px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
   font-weight: 700;
 
-  flex-shrink: 0;
+  white-space: nowrap;
 }
 
-/* Information */
 
-.handover-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+/* Low */
+
+.priority-low {
+  background: #dcfce7;
+  color: #166534;
 }
 
-.handover-card-info strong {
-  font-size: 14px;
-  color: #172033;
+
+/* Medium */
+
+.priority-medium {
+  background: #f3f4f6;
+  color: #374151;
 }
 
-.handover-card-info span {
+
+/* High */
+
+.priority-high {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+
+/* Urgent */
+
+.priority-urgent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.handover-status-row {
+  margin-bottom: 16px;
+}
+
+.handover-status {
+  display: inline-block;
+
+  padding: 5px 11px;
+
+  border-radius: 20px;
+
   font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* Pending */
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+
+/* In Progress */
+
+.status-in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+
+/* Completed */
+
+.status-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+
+/* =========================================
+   HANDOVER SECTIONS
+========================================= */
+
+.handover-section {
+  margin-top: 16px;
+
+  padding: 15px;
+
+  background: #f9fafb;
+
+  border-radius: 8px;
+
+  border-left: 4px solid #6366f1;
+}
+
+.handover-section h4 {
+  margin: 0 0 8px;
+
+  color: #374151;
+
+  font-size: 14px;
+}
+
+.handover-section p {
+  margin: 0;
+
+  color: #4b5563;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.handover-section ul {
+  margin: 0;
+
+  padding-left: 20px;
+
+  color: #4b5563;
+
+  font-size: 14px;
+}
+
+.handover-section li {
+  margin-bottom: 6px;
+
   line-height: 1.5;
-  color: #8a94a6;
 }
 
-/* Responsive */
 
-@media (max-width: 700px) {
-  .handover-page {
-    padding: 25px;
-  }
+/* =========================================
+   FOOTER
+========================================= */
 
-  .handover-header h1 {
-    font-size: 27px;
-  }
+.handover-footer {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 17px;
+  padding-top: 14px;
+
+  border-top: 1px solid #f0f0f0;
 }
 
-@media (max-width: 500px) {
-  .handover-page {
+.handover-footer > span {
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+.handover-footer strong {
+  color: #374151;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.handover-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+/* Edit */
+
+.handover-edit-button {
+  padding: 7px 12px;
+
+  border: 1px solid #c7d2fe;
+  border-radius: 7px;
+
+  background: #eef2ff;
+  color: #4338ca;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.handover-edit-button:hover {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+}
+
+
+/* Delete */
+
+.handover-delete-button {
+  padding: 7px 12px;
+
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #dc2626;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.handover-delete-button:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+
+/* =========================================
+   LOADING / EMPTY
+========================================= */
+
+.handover-loading,
+.handover-empty {
+  padding: 45px 20px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  color: #6b7280;
+
+  font-size: 15px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .shift-handover-page {
+    padding: 20px 15px;
+  }
+
+  .handover-card {
     padding: 18px;
   }
 
-  .add-handover-button {
+  .handover-card-header {
+    flex-direction: column;
+  }
+
+  .task-input-row {
+    flex-direction: column;
+  }
+
+  .add-task-button {
     width: 100%;
   }
+
+  .handover-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .handover-actions {
+    width: 100%;
+  }
+
+  .handover-edit-button,
+  .handover-delete-button {
+    flex: 1;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .shift-handover-page {
+    padding: 15px 10px;
+  }
+
+  .shift-handover-header h1 {
+    font-size: 25px;
+  }
+
+  .shift-handover-form {
+    padding: 18px;
+  }
+
+  .handover-card {
+    padding: 16px;
+  }
+
+  .handover-form-buttons {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .handover-submit-button,
+  .handover-cancel-button {
+    width: 100%;
+  }
+
 }

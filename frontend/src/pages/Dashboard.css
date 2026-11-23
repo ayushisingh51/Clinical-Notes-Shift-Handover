@@ -638,3 +638,195 @@
   }
 
 }
+
+/* ================================
+   ROLE-BASED DASHBOARD
+================================ */
+
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stat-icon.red {
+  background: #feecec;
+  color: #dc2626;
+}
+
+.status.critical {
+  background: #feecec;
+  color: #dc2626;
+}
+
+/* ================================
+   USER DISTRIBUTION
+================================ */
+
+.distribution-item {
+  margin-bottom: 19px;
+}
+
+.distribution-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #526070;
+}
+
+.distribution-heading strong {
+  color: #172033;
+}
+
+.progress-track {
+  height: 8px;
+  background: #edf0f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.progress-fill.purple {
+  background: #7c3aed;
+}
+
+.progress-fill.blue {
+  background: #2563eb;
+}
+
+.progress-fill.green {
+  background: #16a05d;
+}
+
+.progress-fill.orange {
+  background: #e99116;
+}
+
+/* ================================
+   SIMPLE LIST ITEMS
+================================ */
+
+.simple-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f1f4;
+}
+
+.simple-list-item strong {
+  font-size: 12px;
+  color: #172033;
+}
+
+.simple-list-item p {
+  margin: 5px 0 0;
+  font-size: 10px;
+  color: #929aaa;
+}
+
+.simple-list-item > span:not(.priority) {
+  font-size: 9px;
+  color: #929aaa;
+  white-space: nowrap;
+}
+
+/* ================================
+   PRIORITY LABELS
+================================ */
+
+.priority {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority.high,
+.priority.in-progress {
+  background: #fff4df;
+  color: #d47c08;
+}
+
+.priority.urgent {
+  background: #feecec;
+  color: #dc2626;
+}
+
+.priority.medium {
+  background: #eaf2ff;
+  color: #2563eb;
+}
+
+.priority.completed {
+  background: #eaf9f0;
+  color: #159957;
+}
+
+.priority.pending {
+  background: #f3edff;
+  color: #7c3aed;
+}
+
+/* ================================
+   DEMO NOTICE
+================================ */
+
+.demo-notice {
+  text-align: center;
+  margin: 18px 0 5px;
+  font-size: 10px;
+  color: #929aaa;
+}
+
+/* ================================
+   RESPONSIVE ADDITIONS
+================================ */
+
+@media (max-width: 750px) {
+  .welcome-actions {
+    width: 100%;
+  }
+
+  .welcome-actions button {
+    width: 100%;
+  }
+
+  .simple-list-item {
+    align-items: flex-start;
+  }
+
+  .table-header,
+  .patient-row {
+    grid-template-columns: 1.5fr 0.8fr 0.8fr;
+  }
+}
+
+@media (max-width: 450px) {
+  .table-header,
+  .patient-row {
+    grid-template-columns: 1.3fr 0.8fr;
+  }
+
+  .table-header span:last-child,
+  .patient-row .update-time {
+    display: none;
+  }
+
+  .profile {
+    gap: 6px;
+  }
+
+  .logout-button {
+    margin-left: 4px;
+    padding: 7px 9px;
+  }
+}

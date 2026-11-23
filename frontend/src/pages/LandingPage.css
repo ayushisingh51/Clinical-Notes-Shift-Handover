@@ -1,0 +1,424 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.landing-page {
+  font-family: Arial, sans-serif;
+  color: #18334a;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+.landing-navbar {
+  height: 78px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.landing-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #123c59;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.logo-icon {
+  color: #ffffff;
+  background: #168b9c;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.landing-nav-links a {
+  color: #536777;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.landing-nav-links a:hover {
+  color: #168b9c;
+}
+
+.landing-nav-links .nav-login {
+  background: #168b9c;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 7px;
+}
+
+.landing-hero {
+  min-height: 570px;
+  padding: 75px 9%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(120deg, #f0f9fa, #f7fbff);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-tag,
+.section-heading > span,
+.about-label {
+  color: #168b9c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.16;
+  margin: 20px 0;
+  color: #17364d;
+}
+
+.hero-content h1 span {
+  color: #168b9c;
+}
+
+.hero-content > p {
+  color: #647887;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 570px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 14px 25px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary-btn {
+  color: white;
+  background: #168b9c;
+}
+
+.primary-btn:hover {
+  background: #106f7d;
+}
+
+.secondary-btn {
+  color: #168b9c;
+  border: 1px solid #168b9c;
+  background: white;
+}
+
+.hero-trust {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+  color: #587180;
+  font-size: 12px;
+}
+
+.hero-visual {
+  min-height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.medical-circle {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #bce9e9, #dceff7);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 20px 60px rgba(24, 139, 156, 0.15);
+}
+
+.medical-cross {
+  width: 135px;
+  height: 135px;
+  border-radius: 35px;
+  background: #168b9c;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 95px;
+  box-shadow: 0 15px 30px rgba(22, 139, 156, 0.25);
+}
+
+.floating-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(25, 60, 80, 0.12);
+}
+
+.floating-card strong,
+.floating-card small {
+  display: block;
+}
+
+.floating-card strong {
+  font-size: 13px;
+}
+
+.floating-card small {
+  margin-top: 5px;
+  color: #84939c;
+  font-size: 11px;
+}
+
+.floating-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #e7f6f6;
+  color: #168b9c;
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.card-one {
+  top: 30px;
+  right: 0;
+}
+
+.card-two {
+  left: -5px;
+  top: 165px;
+}
+
+.card-three {
+  bottom: 20px;
+  right: 0;
+}
+
+.features-section {
+  padding: 85px 9%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2,
+.about-section h2 {
+  font-size: 34px;
+  color: #17364d;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #71818c;
+  line-height: 1.7;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 28px 22px;
+  border: 1px solid #e8eff2;
+  border-radius: 12px;
+  transition: 0.25s ease;
+  background: white;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(25, 60, 80, 0.09);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #168b9c;
+  background: #e9f7f7;
+  border-radius: 10px;
+  font-size: 25px;
+}
+
+.feature-card h3 {
+  font-size: 17px;
+  margin: 22px 0 12px;
+}
+
+.feature-card p {
+  color: #71818c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.about-section {
+  padding: 65px 9%;
+  background: #f0f8f9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-section h2 {
+  line-height: 1.35;
+}
+
+.about-section p {
+  color: #647887;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.landing-footer {
+  padding: 28px 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #edf1f5;
+}
+
+.landing-footer p {
+  color: #84939c;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing-navbar {
+    padding: 0 5%;
+    height: auto;
+    min-height: 70px;
+  }
+
+  .landing-nav-links {
+    gap: 12px;
+  }
+
+  .landing-nav-links a {
+    font-size: 12px;
+  }
+
+  .landing-nav-links a:not(.nav-login) {
+    display: none;
+  }
+
+  .landing-hero {
+    padding: 55px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-trust {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .medical-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .medical-cross {
+    width: 105px;
+    height: 105px;
+    font-size: 75px;
+  }
+
+  .floating-card {
+    padding: 10px;
+  }
+
+  .card-one,
+  .card-three {
+    right: -5px;
+  }
+
+  .card-two {
+    left: -5px;
+  }
+
+  .features-section {
+    padding: 60px 6%;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2,
+  .about-section h2 {
+    font-size: 27px;
+  }
+
+  .about-section {
+    padding: 55px 6%;
+  }
+
+  .landing-footer {
+    padding: 25px 6%;
+    flex-direction: column;
+    text-align: center;
+  }
+}

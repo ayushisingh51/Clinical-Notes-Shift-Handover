@@ -41,9 +41,32 @@ function Login() {
         throw new Error(data.message || "Login failed");
       }
 
+      // Save authenticated user and token
       login(data.user, data.token);
 
-      navigate("/");
+      // Redirect according to the actual role returned by backend
+      const userRole = data.user.role;
+
+      switch (userRole) {
+        case "admin":
+          navigate("/admin-dashboard", { replace: true });
+          break;
+
+        case "doctor":
+          navigate("/doctor-dashboard", { replace: true });
+          break;
+
+        case "staff":
+          navigate("/staff-dashboard", { replace: true });
+          break;
+
+        case "viewer":
+          navigate("/viewer-dashboard", { replace: true });
+          break;
+
+        default:
+          navigate("/unauthorized", { replace: true });
+      }
     } catch (error) {
       setError(error.message);
     } finally {
