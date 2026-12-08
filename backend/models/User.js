@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true,
+      trim: true
     },
 
     email: {
@@ -13,30 +13,28 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       lowercase: true,
+      trim: true
     },
 
     password: {
       type: String,
-      required: true,
+      required: true
     },
 
     role: {
       type: String,
-      enum: ["Doctor", "Nurse", "Admin"],
-      required: true,
+      enum: ["admin", "doctor", "staff", "viewer"],
+      default: "viewer"
     },
 
-    department: {
-      type: String,
-      default: "",
-    },
-
-    phone: {
-      type: String,
-      default: "",
-    },
+    isActive: {
+      type: Boolean,
+      default: true
+    }
   },
-  { timestamps: true }
+  {
+    timestamps: true
+  }
 );
 
 module.exports = mongoose.model("User", userSchema);

@@ -1,48 +1,58 @@
 const express = require("express");
-const router = express.Router();
 
 const {
-  createPatient,
   getPatients,
   getPatientById,
+  createPatient,
   updatePatient,
-  deletePatient,
-  searchPatients,
+  deletePatient
 } = require("../controllers/patientController");
 
-const { protect, authorize } = require("../middleware/authMiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
+const allowRoles = require("../middleware/roleMiddleware");
 
-// Search patients
-router.get("/search", protect, searchPatients);
+const router = express.Router();
 
-// Get all patients
-router.get("/", protect, getPatients);
 
-// Get single patient
-router.get("/:id", protect, getPatientById);
+// ===============================
+// VIEW PATIENTS
+// ===============================
 
-// Create patient
-router.post(
-  "/",
-  protect,
-  authorize("Doctor", "Nurse", "Admin"),
-  createPatient
-);
+router
+  .route("/")
+  .get(
+    authMiddleware,
+    allowRoles("admin", "doctor", "staff", "viewer"),
+    getPatients
+  )
+  .post(
+    authMiddleware,
+    allowRoles("admin", "doctor", "staff"),
+    createPatient
+  );
 
-// Update patient
-router.put(
-  "/:id",
-  protect,
-  authorize("Doctor", "Nurse", "Admin"),
-  updatePatient
-);
 
-// Delete patient
-router.delete(
-  "/:id",
-  protect,
-  authorize("Admin"),
-  deletePatient
-);
+// ===============================
+// SINGLE PATIENT
+// ===============================
+
+router
+  .route("/:id")
+  .get(
+    authMiddleware,
+    allowRoles("admin", "doctor", "staff", "viewer"),
+    getPatientById
+  )
+  .put(
+    authMiddleware,
+    allowRoles("admin", "doctor", "staff"),
+    updatePatient
+  )
+  .delete(
+    authMiddleware,
+    allowRoles("admin"),
+    deletePatient
+  );
+
 
 module.exports = router;

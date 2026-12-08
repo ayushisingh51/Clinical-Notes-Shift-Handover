@@ -1,16 +1,17 @@
-const connectDB = require("./config/db");
-const express = require("express");
-const dotenv = require("dotenv");
-const cors = require("cors");
-const clinicalNoteRoutes = require("./routes/clinicalNoteRoutes");
-const attachmentRoutes = require("./routes/attachmentRoutes");
-const taskRoutes = require("./routes/taskRoutes");
-const alertRoutes = require("./routes/alertRoutes");
-const handoverRoutes = require("./routes/handoverRoutes");
-const auditRoutes = require("./routes/auditRoutes");
-const errorHandler = require("./middleware/errorMiddleware");
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
-dotenv.config();
+const express = require("express");
+const cors = require("cors");
+const connectDB = require("./config/db");
+const patientRoutes = require("./routes/patientRoutes");
+const clinicalNoteRoutes = require("./routes/clinicalNoteRoutes");
+const shiftHandoverRoutes = require("./routes/shiftHandoverRoutes");
+const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+
+// Connect to Database
+connectDB();
 
 const app = express();
 
@@ -18,38 +19,43 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Connect Database
-connectDB();
-
-// Import Routes
-const authRoutes = require("./routes/authRoutes");
-const patientRoutes = require("./routes/patientRoutes");
-
-app.use("/api/auth", authRoutes);
-app.use("/api/patients", patientRoutes);
-app.use("/api/clinical-notes", clinicalNoteRoutes);
-app.use("/api/attachments", attachmentRoutes);
-app.use("/api/tasks", taskRoutes);
-app.use("/api/alerts", alertRoutes);
-app.use("/api/handovers", handoverRoutes);
-app.use("/api/audit-logs", auditRoutes);
-
 // Test Route
 app.get("/", (req, res) => {
-    res.send("AI Clinical Notes Backend is Running 🚀");
+  res.send("AI Clinical Notes Backend is Running 🚀");
 });
 
-app.get("/health", (req, res) => {
-    res.json({
-        status: "ok",
-        message: "Server is healthy",
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/patients", patientRoutes);
+app.use("/api/clinical-notes", clinicalNoteRoutes);
+app.use("/api/handovers", shiftHandoverRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
+
+app.use((error, req, res, next) => {
+  if (error.name === "ValidationError") {
+    return res.status(400).json({
+      message: "Validation failed",
+      errors: Object.values(error.errors).map((item) => item.message),
     });
-});
+  }
 
-app.use(errorHandler);
+  if (error.name === "CastError") {
+    return res.status(400).json({ message: "Invalid resource ID" });
+  }
+
+  if (error.code === 11000) {
+    return res.status(409).json({ message: "A record with that value already exists" });
+  }
+
+  console.error("API error:", error.message);
+  res.status(500).json({ message: "Internal server error" });
+});
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });

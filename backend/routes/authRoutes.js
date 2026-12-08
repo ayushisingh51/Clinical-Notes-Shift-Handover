@@ -1,46 +1,58 @@
 const express = require("express");
 
-const router = express.Router();
-
 const {
   registerUser,
   loginUser,
+  setupFirstAdmin
 } = require("../controllers/authController");
 
-const {
-  protect,
-  authorize,
-} = require("../middleware/authMiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
+const allowRoles = require("../middleware/roleMiddleware");
 
+const router = express.Router();
+
+
+// ===============================
+// REGISTER
+// ===============================
 router.post("/register", registerUser);
 
+
+// ===============================
+// LOGIN
+// ===============================
 router.post("/login", loginUser);
 
-router.get("/", (req, res) => {
-  res.json({
-    message: "Auth Route Working",
+// ===============================
+// INITIAL ADMIN SETUP
+// ===============================
+router.post("/setup-first-admin", setupFirstAdmin);
+
+// ===============================
+// TEST AUTHENTICATION
+// ===============================
+router.get("/me", authMiddleware, (req, res) => {
+  res.status(200).json({
+    message: "Authentication successful",
+    user: req.user
   });
 });
 
-router.get("/profile", protect, (req, res) => {
-  res.json({
-    success: true,
-    message: "Protected route working",
-    user: req.user,
-  });
-});
 
+// ===============================
+// TEST ROLE AUTHORIZATION
+// ===============================
 router.get(
-  "/doctor-only",
-  protect,
-  authorize("Doctor"),
+  "/admin-test",
+  authMiddleware,
+  allowRoles("admin"),
   (req, res) => {
-    res.json({
-      success: true,
-      message: "Doctor access granted",
-      user: req.user,
+    res.status(200).json({
+      message: "Admin access granted",
+      user: req.user
     });
   }
 );
+
 
 module.exports = router;

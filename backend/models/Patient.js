@@ -4,58 +4,54 @@ const patientSchema = new mongoose.Schema(
   {
     patientId: {
       type: String,
-      required: true,
+      required: [true, "Patient ID is required"],
       unique: true,
       trim: true,
     },
-
     name: {
       type: String,
-      required: true,
+      required: [true, "Patient name is required"],
       trim: true,
     },
-
+    age: {
+      type: Number,
+      min: [0, "Age cannot be negative"],
+      max: [130, "Age must be 130 or less"],
+    },
+    gender: {
+      type: String,
+      enum: ["Male", "Female", "Other", "Prefer not to say"],
+      trim: true,
+    },
+    contact: {
+      phone: {
+        type: String,
+        trim: true,
+      },
+      email: {
+        type: String,
+        trim: true,
+        lowercase: true,
+      },
+    },
+    admissionDate: {
+      type: Date,
+    },
+    admissionReason: {
+      type: String,
+      trim: true,
+    },
+    condition: {
+      type: String,
+      trim: true,
+    },
     status: {
       type: String,
-      enum: ["Admitted", "Discharged", "Critical", "Stable"],
-      default: "Admitted",
-    },
-
-    ward: {
-      type: String,
-      trim: true,
-    },
-
-    assignedDoctors: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-      },
-    ],
-
-    assignedNurses: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-      },
-    ],
-
-    createdBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
+      enum: ["Stable", "Attention", "Critical", "Discharged"],
+      default: "Stable",
     },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
-
-// Text search for patient name, ID and ward
-patientSchema.index({
-  name: "text",
-  patientId: "text",
-  ward: "text",
-});
 
 module.exports = mongoose.model("Patient", patientSchema);
