@@ -1,14 +1,22 @@
 
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "./DashboardTopbar.css";
 
 export default function DashboardTopbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const userName = localStorage.getItem("name") || "User";
-  const role = localStorage.getItem("role") || "viewer";
+  const { user, logout } = useAuth();
+
+  const userName =
+    user?.name ||
+    user?.fullName ||
+    user?.email?.split("@")[0] ||
+    "User";
+
+  const role = (user?.role || "viewer").toLowerCase();
 
   const pageTitles = {
     "/admin-dashboard": "Admin Dashboard",
@@ -24,11 +32,7 @@ export default function DashboardTopbar() {
   const pageTitle = pageTitles[location.pathname] || "ClinNotes";
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    localStorage.removeItem("name");
-    localStorage.removeItem("email");
-
+    logout();
     navigate("/login", { replace: true });
   };
 
@@ -47,7 +51,9 @@ export default function DashboardTopbar() {
 
           <div className="topbar-user-details">
             <strong>{userName}</strong>
-            <span>{role.charAt(0).toUpperCase() + role.slice(1)}</span>
+            <span>
+              {role.charAt(0).toUpperCase() + role.slice(1)}
+            </span>
           </div>
         </div>
 

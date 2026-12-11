@@ -1,23 +1,19 @@
 
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "./DashboardSidebar.css";
 
 export default function DashboardSidebar() {
-  const role = (localStorage.getItem("role") || "viewer").toLowerCase();
+  const { user } = useAuth();
+
+  const role = (user?.role || "viewer").toLowerCase();
 
   const dashboardRoutes = {
     admin: "/admin-dashboard",
     doctor: "/doctor-dashboard",
     staff: "/staff-dashboard",
     viewer: "/viewer-dashboard",
-  };
-
-  const dashboardLabels = {
-    admin: "Admin Dashboard",
-    doctor: "Doctor Dashboard",
-    staff: "Staff Dashboard",
-    viewer: "Viewer Dashboard",
   };
 
   return (
@@ -60,7 +56,9 @@ export default function DashboardSidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        <span>{role.charAt(0).toUpperCase() + role.slice(1)} Account</span>
+        <span>
+          {role.charAt(0).toUpperCase() + role.slice(1)} Account
+        </span>
       </div>
     </aside>
   );

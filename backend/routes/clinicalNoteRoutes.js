@@ -13,12 +13,8 @@ const allowRoles = require("../middleware/roleMiddleware");
 
 const router = express.Router();
 
-
-// =========================================
 // GET ALL CLINICAL NOTES
 // All authenticated users can view
-// =========================================
-
 router.get(
   "/",
   authMiddleware,
@@ -31,12 +27,8 @@ router.get(
   getClinicalNotes
 );
 
-
-// =========================================
 // GET ONE CLINICAL NOTE
 // All authenticated users can view
-// =========================================
-
 router.get(
   "/:id",
   authMiddleware,

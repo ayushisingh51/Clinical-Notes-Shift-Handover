@@ -18,7 +18,6 @@ function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch Admin Dashboard Statistics
   useEffect(() => {
     const fetchDashboardStats = async () => {
       try {
@@ -101,88 +100,15 @@ function AdminDashboard() {
     };
 
     fetchDashboardStats();
-  }, [navigate]);
-
-  // Logout
-  const handleLogout = () => {
-    logout();
-    navigate("/login", { replace: true });
-  };
+  }, [navigate, logout]);
 
   return (
     <div className="admin-dashboard">
 
-      {/* Sidebar */}
-      <aside className="admin-sidebar">
-        <div className="admin-logo">
-          <div className="admin-logo-icon">✚</div>
-          <h2>ClinNotes</h2>
-        </div>
+      {/* Dashboard Content - Shared Sidebar and Topbar
+          are provided by AppLayout.jsx */}
 
-        <div className="admin-sidebar-label">ADMIN MENU</div>
-
-        <nav className="admin-navigation">
-          <Link to="/admin-dashboard" className="admin-nav-item active">
-            <span>▦</span> Dashboard
-          </Link>
-
-          <Link to="/user-management" className="admin-nav-item">
-            <span>♟</span> User Management
-          </Link>
-
-          <Link to="/patients" className="admin-nav-item">
-            <span>♙</span> Patients
-          </Link>
-
-          <Link to="/clinical-notes" className="admin-nav-item">
-            <span>▤</span> Clinical Notes
-          </Link>
-
-          <Link to="/shift-handover" className="admin-nav-item">
-            <span>⇄</span> Shift Handover
-          </Link>
-        </nav>
-
-        <div className="admin-sidebar-bottom">
-          <div className="admin-help-box">
-            <h4>Need Help?</h4>
-            <p>
-              Contact your system support team if you need assistance.
-            </p>
-          </div>
-
-          <button
-            className="admin-logout-button"
-            onClick={handleLogout}
-          >
-            <span>↪</span> Logout
-          </button>
-        </div>
-      </aside>
-
-      {/* Main Content */}
       <main className="admin-main">
-
-        {/* Topbar */}
-        <header className="admin-topbar">
-          <div>
-            <h2>Admin Dashboard</h2>
-            <p>System administration and management workspace</p>
-          </div>
-
-          <div className="admin-profile">
-            <div className="admin-avatar">
-              {(user?.name || user?.email || "A")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div className="admin-profile-info">
-              <strong>{user?.name || "Admin User"}</strong>
-              <span>Administrator</span>
-            </div>
-          </div>
-        </header>
 
         {/* Welcome Section */}
         <section className="admin-welcome">
@@ -246,45 +172,37 @@ function AdminDashboard() {
 
             <Link to="/user-management" className="admin-action-card">
               <span className="admin-action-icon green">♟</span>
-
               <div>
                 <h3>User Management</h3>
                 <p>Manage registered system users and roles</p>
               </div>
-
               <span className="admin-action-arrow">→</span>
             </Link>
 
             <Link to="/patients" className="admin-action-card">
               <span className="admin-action-icon blue">♙</span>
-
               <div>
                 <h3>Patient Records</h3>
                 <p>Access and manage patient information</p>
               </div>
-
               <span className="admin-action-arrow">→</span>
             </Link>
 
             <Link to="/clinical-notes" className="admin-action-card">
               <span className="admin-action-icon purple">▤</span>
-
               <div>
                 <h3>Clinical Notes</h3>
                 <p>View and manage clinical documentation</p>
               </div>
-
               <span className="admin-action-arrow">→</span>
             </Link>
 
             <Link to="/shift-handover" className="admin-action-card">
               <span className="admin-action-icon orange">⇄</span>
-
               <div>
                 <h3>Shift Handovers</h3>
                 <p>Monitor patient handover activities</p>
               </div>
-
               <span className="admin-action-arrow">→</span>
             </Link>
 
@@ -304,7 +222,6 @@ function AdminDashboard() {
 
             <div className="admin-overview-item">
               <div className="admin-overview-icon green">♟</div>
-
               <div>
                 <h3>User Administration</h3>
                 <p>
@@ -315,7 +232,6 @@ function AdminDashboard() {
 
             <div className="admin-overview-item">
               <div className="admin-overview-icon blue">♙</div>
-
               <div>
                 <h3>Patient Management</h3>
                 <p>
@@ -326,7 +242,6 @@ function AdminDashboard() {
 
             <div className="admin-overview-item">
               <div className="admin-overview-icon purple">▤</div>
-
               <div>
                 <h3>Clinical Documentation</h3>
                 <p>
@@ -337,7 +252,6 @@ function AdminDashboard() {
 
             <div className="admin-overview-item">
               <div className="admin-overview-icon orange">⇄</div>
-
               <div>
                 <h3>Shift Coordination</h3>
                 <p>

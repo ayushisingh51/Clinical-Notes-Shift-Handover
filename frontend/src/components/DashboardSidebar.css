@@ -60,7 +60,7 @@
 
 .sidebar-footer {
   margin-top: auto;
-  padding: 18px 12px 5px;
+  padding: 12px 12px 5px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: #aab6c8;
   font-size: 13px;
@@ -71,5 +71,64 @@
     width: 100%;
     min-width: 0;
     min-height: auto;
+  }
+}
+
+/* =====================================
+   FIX SIDEBAR FOOTER VISIBILITY
+===================================== */
+
+.dashboard-sidebar {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  padding-bottom: 18px;
+  overflow: hidden;
+}
+
+.dashboard-sidebar * {
+  box-sizing: border-box;
+}
+
+/* Navigation uses available space */
+.sidebar-navigation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Keep account label fully visible */
+.sidebar-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 16px 12px 14px;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #aab6c8;
+  font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .dashboard-sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: auto;
+    padding-bottom: 10px;
+  }
+
+  .sidebar-navigation {
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 }
